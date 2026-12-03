@@ -232,7 +232,7 @@ export function GScopeShowcase() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 border-t border-l border-[var(--hairline-color)] sm:grid-cols-2">
+              <div className="grid grid-cols-2 border-t border-l border-[var(--hairline-color)]">
               {GSCOPE_MODULES.map((mod) => {
                 const isActive = mod.id === selectedId;
                 const isConnected = activeModule.connectedIds.includes(mod.id);
@@ -245,7 +245,7 @@ export function GScopeShowcase() {
                     type="button"
                     onClick={() => setSelectedId(mod.id)}
                     className={cn(
-                      "flex flex-col justify-between border-r border-b border-[var(--hairline-color)] p-4 text-left transition-all duration-200 focus-visible:outline-[var(--fg)]",
+                      "flex flex-col justify-between border-r border-b border-[var(--hairline-color)] p-3 text-left transition-all duration-200 focus-visible:outline-[var(--fg)] sm:p-4",
                       isActive
                         ? "bg-[var(--fg)] text-[var(--bg)]"
                         : isConnected
@@ -274,7 +274,7 @@ export function GScopeShowcase() {
                       </div>
                       <span
                         className={cn(
-                          "border px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em]",
+                          "border px-1 py-0.5 font-mono text-[8px] uppercase tracking-[0.12em] sm:px-1.5 sm:text-[9px] sm:tracking-[0.14em]",
                           isActive
                             ? "border-[var(--bg)]/30 text-[var(--bg)]"
                             : "border-[var(--hairline-color)] text-[var(--fg-muted)]",
@@ -284,13 +284,13 @@ export function GScopeShowcase() {
                       </span>
                     </div>
 
-                    <div className="mt-4">
-                      <p className="font-display text-base font-semibold uppercase tracking-[-0.02em]">
+                    <div className="mt-3 sm:mt-4">
+                      <p className="font-display text-sm font-semibold uppercase tracking-[-0.02em] sm:text-base">
                         {mod.name}
                       </p>
                       <p
                         className={cn(
-                          "mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em]",
+                          "mt-0.5 font-mono text-[9px] uppercase tracking-[0.1em] sm:text-[10px] sm:tracking-[0.12em]",
                           isActive
                             ? "text-[var(--bg)]/75"
                             : "text-[var(--fg-muted)]",
