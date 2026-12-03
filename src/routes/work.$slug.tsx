@@ -843,6 +843,7 @@ function ProjectArchitectureFlow({ slug }: { slug: string }) {
 
   if (!flow) return null;
   const activeNode = flow.nodes[activeIdx] ?? flow.nodes[0];
+  if (!activeNode) return null;
 
   return (
     <div className="shell mt-20 md:mt-28">

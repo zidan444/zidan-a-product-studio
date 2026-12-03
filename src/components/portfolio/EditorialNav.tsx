@@ -44,7 +44,7 @@ function useScrollSync() {
       if (top <= line) current = ch.id;
     }
     if (atBottom) {
-      current = CHAPTERS[CHAPTERS.length - 1].id;
+      current = CHAPTERS[CHAPTERS.length - 1]?.id ?? CHAPTERS[0].id;
     }
     setActive((prev) => (prev === current ? prev : current));
   }, []);
