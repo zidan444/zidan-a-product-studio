@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { Toaster } from "@/components/ui/sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ScrollProgress } from "@/components/portfolio/ScrollProgress";
+import { ResumeDrawer } from "@/components/portfolio/ResumeDrawer";
 
 function NotFoundComponent() {
   return (
@@ -28,7 +29,7 @@ function NotFoundComponent() {
             to="/"
             className="group inline-flex items-center gap-2 border border-border px-7 py-4 meta text-foreground transition-all duration-300 hover:border-primary/60 hover:text-primary"
           >
-            ← Back to Home
+            â⬠ Back to Home
           </Link>
         </div>
       </div>
@@ -79,14 +80,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Zidan Ahammed — Full-Stack Developer" },
+      { title: "Zidan Ahammed â��⬝ Full-Stack Developer" },
       {
         name: "description",
         content:
           "Portfolio of Zidan Ahammed, full-stack developer building production web and mobile products.",
       },
       { name: "author", content: "Zidan Ahammed" },
-      { name: "theme-color", content: "#111112" },
+      { name: "theme-color", content: "#1b1b19" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -101,7 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500&display=swap",
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "alternate icon", href: "/favicon.ico", type: "image/x-icon" },
@@ -117,9 +118,39 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Zidan Ahammed",
+              jobTitle: "Full-Stack Developer",
+              url: "https://zidanahammed.com",
+              sameAs: [
+                "https://github.com/zidan444",
+                "https://www.linkedin.com/in/zidan-ahammed-6730a930b",
+              ],
+              knowsAbout: [
+                "React",
+                "Angular",
+                "Ionic",
+                "Node.js",
+                "Laravel",
+                "TypeScript",
+                "MongoDB",
+              ],
+            }),
+          }}
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(localStorage.getItem("portfolio-theme")==="light"){document.documentElement.classList.add("theme-light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#e7e5df");}}catch(e){}})();`,
+          }}
+        />
       </head>
       <body>
         {children}
@@ -132,9 +163,15 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
+  useEffect(() => {
+    const saved = window.localStorage.getItem("portfolio-theme");
+    document.documentElement.classList.toggle("theme-light", saved === "light");
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       <ScrollProgress />
+      <ResumeDrawer />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <Toaster theme="dark" position="top-center" />

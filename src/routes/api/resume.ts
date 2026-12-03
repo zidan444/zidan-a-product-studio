@@ -26,12 +26,15 @@ export const Route = createFileRoute("/api/resume")({
         if (!upstream.ok || !upstream.body) {
           return new Response("Resume file is unavailable", { status: 404 });
         }
+        const url = new URL(request.url);
+        const isDownload = url.searchParams.get("download") === "1";
+        const disposition = isDownload ? "attachment" : "inline";
         return new Response(upstream.body, {
           status: 200,
           headers: {
             "content-type": "application/pdf",
-            "content-disposition": `attachment; filename="${FILENAME}"`,
-            "cache-control": "public, max-age=3600",
+            "content-disposition": `${disposition}; filename="${FILENAME}"`,
+            "cache-control": "no-store",
           },
         });
       },

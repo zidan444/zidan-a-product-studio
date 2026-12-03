@@ -1,197 +1,430 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { projects, Project } from "@/data/portfolio";
-import { ProjectMedia } from "./ProjectMedia";
-import { Reveal } from "./Reveal";
-import { Section, SectionHeading } from "./SectionHeading";
+import { contact, projects } from "@/data/portfolio";
+import { cn } from "@/lib/utils";
+import { HeadingReveal } from "./HeadingReveal";
+import { ScrollStage } from "./ScrollStage";
 
-const FILTERS = ["All", "React", "Node", "Design", "Mobile", "Angular", "Web3"];
+type WorkKind = "all" | "professional" | "personal";
+
+type WorkEntry = {
+  number: string;
+  slug: string | null;
+  kind: "professional" | "personal";
+  year: string;
+  title: string;
+  category: string;
+  stack: string[];
+  summary: string;
+  image?: string;
+  imageAlt?: string;
+  href?: string;
+  nda?: boolean;
+  githubUrl?: string;
+  liveUrl?: string;
+};
+
+const WORK_ENTRIES: WorkEntry[] = [
+  ...projects.map((p, idx) => ({
+    number: String(idx + 1).padStart(3, "0"),
+    slug: p.slug,
+    kind: p.kind,
+    year: p.year,
+    title: p.title,
+    category: p.context,
+    stack: p.stack,
+    summary: p.summary,
+    image: p.image,
+    imageAlt: p.imageAlt,
+    nda: p.nda,
+    githubUrl: p.githubUrl,
+    liveUrl: p.liveUrl,
+  })),
+  {
+    number: "005",
+    slug: null,
+    kind: "personal",
+    year: "GitHub",
+    title: "Open Source & Full-Stack Repos",
+    category: "GitHub (@zidan444)",
+    stack: ["TypeScript", "React", "Node.js", "REST APIs"],
+    summary:
+      "Additional full-stack repositories, API utilities, and interface experiments published on GitHub.",
+    href: contact.github,
+  },
+];
+
+const FILTERS: { id: WorkKind; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "professional", label: "Production" },
+  { id: "personal", label: "Personal" },
+];
 
 export function Work() {
-  const [activeFilter, setActiveFilter] = useState("All");
+  const [filter, setFilter] = useState<WorkKind>("all");
+  const [selectedNum, setSelectedNum] = useState<string>(WORK_ENTRIES[0].number);
+  const [isHoveringList, setIsHoveringList] = useState(false);
 
-  const filterCounts = FILTERS.reduce(
-    (acc, filter) => {
-      acc[filter] =
-        filter === "All"
-          ? projects.length
-          : projects.filter((p) => p.stack.some((s) => s.includes(filter))).length;
-      return acc;
-    },
-    {} as Record<string, number>,
-  );
+  const visibleEntries =
+    filter === "all"
+      ? WORK_ENTRIES
+      : WORK_ENTRIES.filter((e) => e.kind === filter);
 
-  const filteredProjects =
-    activeFilter === "All"
-      ? projects
-      : projects.filter((p) => p.stack.some((s) => s.includes(activeFilter)));
+  const activeEntry =
+    visibleEntries.find((e) => e.number === selectedNum) ??
+    visibleEntries[0] ??
+    WORK_ENTRIES[0];
 
-  const featured = filteredProjects.find((p) => p.kind === "professional");
-  const others = filteredProjects.filter((p) => p !== featured);
+  const handleFilterChange = (next: WorkKind) => {
+    setFilter(next);
+    const first =
+      next === "all"
+        ? WORK_ENTRIES[0]
+        : WORK_ENTRIES.find((e) => e.kind === next);
+    if (first) setSelectedNum(first.number);
+  };
 
   return (
-    <Section id="work">
-      <SectionHeading index="02" label="Selected Work" />
+    <ScrollStage id="work" className="py-16 sm:py-24 lg:py-28">
+      <div className="shell lg:pr-28">
+        {/* Chapter Header + Minimal Filter Tabs */}
+        <div className="grid gap-6 border-b border-[var(--hairline-color)] pb-8 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-7">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--fg-muted)] sm:text-[11px]">
+              02 / Selected Work
+            </p>
+            <HeadingReveal
+              lines={["Project Index"]}
+              className="mt-3 font-display text-[clamp(2.25rem,5.5vw,4.75rem)] font-bold uppercase leading-[0.9] tracking-[-0.04em] text-[var(--fg)]"
+            />
+          </div>
 
-      <Reveal delay={100}>
-        <div className="mt-8 flex flex-wrap gap-2">
-          {FILTERS.map((filter) => {
-            const count = filterCounts[filter] || 0;
-            const isActive = activeFilter === filter;
-            return (
-              <button
-                key={filter}
-                onClick={() => setActiveFilter(filter)}
-                className={`meta inline-flex items-center gap-2 px-4 py-2 rounded-full border transition-all duration-300 ${isActive
-                    ? "bg-primary text-primary-foreground border-primary shadow-sm"
-                    : "bg-transparent border-border text-foreground hover:border-primary/50"
-                  }`}
-              >
-                <span>{filter}</span>
-                <span
-                  className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-mono font-medium transition-colors ${isActive
-                      ? "bg-primary-foreground/20 text-primary-foreground"
-                      : "bg-muted text-muted-foreground"
-                    }`}
-                >
-                  {count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </Reveal>
-
-      {filteredProjects.length === 0 ? (
-        <div className="mt-24 py-12 text-center meta text-muted-foreground">
-          No projects found for {activeFilter}.
-        </div>
-      ) : (
-        <div key={activeFilter} style={{ animation: "fade-in 0.6s cubic-bezier(0.87, 0, 0.13, 1)" }}>
-          {featured && (
-            <article className="work-item mt-14 md:mt-20">
-              <div className="grid gap-4 md:grid-cols-12 md:items-end">
-                <div className="md:col-span-7">
-                  <p className="meta text-primary">Professional product · {featured.year}</p>
-                  <h3 className="display-lg mt-4">{featured.title}</h3>
-                </div>
-                <div className="md:col-span-4 md:col-start-9 md:pb-3">
-                  <p className="text-balance text-sm leading-relaxed text-muted-foreground sm:text-base">
-                    {featured.summary}
-                  </p>
-                </div>
-              </div>
-
-              <Reveal className="mt-10 md:mt-16">
-                <Link to="/work/$slug" params={{ slug: featured.slug }} className="group block">
-                  <div className="relative">
-                    <ProjectMedia
-                      src={featured.image}
-                      alt={featured.imageAlt}
-                      width={2400}
-                      height={1350}
-                      className="aspect-[16/10] w-full"
-                      style={{ viewTransitionName: `project-image-${featured.slug}` }}
-                    />
-                    {featured.secondaryImage && (
-                      <div className="secondary-media-float absolute -bottom-12 -right-6 hidden w-[45%] shadow-2xl transition-transform duration-700 ease-out group-hover:-translate-y-4 group-hover:-translate-x-4 md:block lg:-right-12">
-                        <ProjectMedia
-                          src={featured.secondaryImage}
-                          alt="Platform preview"
-                          width={1200}
-                          height={900}
-                          className="aspect-[4/3] w-full rounded-lg ring-1 ring-white/10"
-                        />
-                      </div>
+          <div className="flex flex-col gap-4 md:col-span-5 md:items-end">
+            <p className="text-sm leading-relaxed text-[var(--fg-muted)] md:text-right">
+              Production healthcare systems and full-stack applications — hover
+              to preview, select to open case study.
+            </p>
+            <div
+              role="tablist"
+              aria-label="Filter projects"
+              className="flex items-center border border-[var(--hairline-color)]"
+            >
+              {FILTERS.map((tab) => {
+                const count =
+                  tab.id === "all"
+                    ? WORK_ENTRIES.length
+                    : WORK_ENTRIES.filter((e) => e.kind === tab.id).length;
+                const active = filter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => handleFilterChange(tab.id)}
+                    className={cn(
+                      "px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors duration-200 focus-visible:outline-[var(--fg)]",
+                      active
+                        ? "bg-[var(--fg)] text-[var(--bg)]"
+                        : "text-[var(--fg-muted)] hover:text-[var(--fg)]",
                     )}
-                  </div>
-                </Link>
-              </Reveal>
+                  >
+                    {tab.label} ({String(count).padStart(2, "0")})
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
 
-              <Reveal className="mt-8 sm:mt-20 border-t border-border pt-6">
-                <div className="grid grid-cols-1 gap-y-5 min-[420px]:grid-cols-2 min-[420px]:gap-y-6 sm:grid-cols-4 sm:gap-0">
-                  <div className="sm:pr-6">
-                    <p className="meta text-muted-foreground">Role</p>
-                    <p className="mt-2 text-sm leading-snug text-foreground">
-                      Full-Stack<br />Developer
+        {/* Directory + Live Editorial Preview Split */}
+        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-start">
+          {/* Left: Minimal Project Directory */}
+          <ul
+            className="border-t border-[var(--hairline-color)] lg:col-span-8"
+            onMouseEnter={() => setIsHoveringList(true)}
+            onMouseLeave={() => setIsHoveringList(false)}
+          >
+            {visibleEntries.map((entry) => {
+              const isHighlighted =
+                isHoveringList && selectedNum === entry.number;
+              const isDimmed = isHoveringList && !isHighlighted;
+              const isPreviewed = activeEntry.number === entry.number;
+
+              const rowContent = (
+                <div
+                  className={cn(
+                    "group px-3 py-5 transition-colors duration-200 sm:px-4 sm:py-6",
+                    isHighlighted
+                      ? "bg-[var(--fg)] text-[var(--bg)]"
+                      : "text-[var(--fg)]",
+                  )}
+                >
+                  <div className="grid grid-cols-12 items-center gap-3">
+                    <span
+                      className={cn(
+                        "col-span-2 font-mono text-[11px] tracking-[0.14em] transition-colors duration-200 sm:col-span-1",
+                        isHighlighted
+                          ? "text-[var(--bg)]/80"
+                          : isPreviewed
+                            ? "text-[var(--fg)]"
+                            : "text-[var(--fg-muted)]",
+                      )}
+                    >
+                      {entry.number}
+                    </span>
+
+                    <div className="col-span-8 sm:col-span-5">
+                      <span
+                        className={cn(
+                          "block font-display text-base font-semibold uppercase tracking-[-0.02em] transition-transform duration-200 sm:text-lg",
+                          isHighlighted
+                            ? "translate-x-1 text-[var(--bg)]"
+                            : "text-[var(--fg)]",
+                        )}
+                      >
+                        {entry.title}
+                      </span>
+                      <span
+                        className={cn(
+                          "mt-0.5 block font-mono text-[10px] uppercase tracking-[0.14em] transition-colors duration-200",
+                          isHighlighted
+                            ? "text-[var(--bg)]/75"
+                            : "text-[var(--fg-muted)]",
+                        )}
+                      >
+                        {entry.category} · {entry.year}
+                      </span>
+                    </div>
+
+                    <div className="hidden sm:col-span-5 sm:block">
+                      <span
+                        className={cn(
+                          "font-mono text-[10px] uppercase tracking-[0.12em] transition-colors duration-200",
+                          isHighlighted
+                            ? "text-[var(--bg)]/75"
+                            : "text-[var(--fg-muted)]",
+                        )}
+                      >
+                        {entry.stack.slice(0, 4).join(" · ")}
+                      </span>
+                    </div>
+
+                    <span
+                      className={cn(
+                        "col-span-2 flex justify-end font-mono text-sm transition-colors duration-200 sm:col-span-1",
+                        isHighlighted
+                          ? "text-[var(--bg)]"
+                          : "text-[var(--fg-muted)]",
+                      )}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "inline-block transition-transform duration-200",
+                          isHighlighted && "translate-x-0.5 -translate-y-0.5",
+                        )}
+                      >
+                        ↗
+                      </span>
+                    </span>
+                  </div>
+
+                  {/* Mobile / Tablet Inline Context */}
+                  <div className="mt-3 pl-[16.666%] lg:hidden">
+                    <p
+                      className={cn(
+                        "text-xs leading-relaxed",
+                        isHighlighted
+                          ? "text-[var(--bg)]/80"
+                          : "text-[var(--fg-muted)]",
+                      )}
+                    >
+                      {entry.summary}
+                    </p>
+                    <p
+                      className={cn(
+                        "mt-2 font-mono text-[10px] uppercase tracking-[0.12em] sm:hidden",
+                        isHighlighted
+                          ? "text-[var(--bg)]/75"
+                          : "text-[var(--fg-subtle)]",
+                      )}
+                    >
+                      {entry.stack.slice(0, 4).join(" · ")}
                     </p>
                   </div>
-                  <div className="sm:border-l sm:border-border sm:px-6">
-                    <p className="meta text-muted-foreground">Stack</p>
-                    <p className="mt-2 text-sm leading-snug text-foreground">
-                      {featured.stack.join(" · ")}
-                    </p>
-                  </div>
-                  <div className="sm:border-l sm:border-border sm:px-6">
-                    <p className="meta text-muted-foreground">Platforms</p>
-                    <p className="mt-2 text-sm leading-snug text-foreground">
-                      Web · Android · Mobile
-                    </p>
-                  </div>
-                  <div className="sm:border-l sm:border-border sm:pl-6 sm:text-right">
-                    <p className="meta text-muted-foreground">Case Study</p>
+                </div>
+              );
+
+              return (
+                <li
+                  key={entry.number}
+                  className={cn(
+                    "border-b border-[var(--hairline-color)] transition-opacity duration-200",
+                    isDimmed ? "opacity-45" : "opacity-100",
+                  )}
+                  onMouseEnter={() => {
+                    setIsHoveringList(true);
+                    setSelectedNum(entry.number);
+                  }}
+                  onFocus={() => {
+                    setIsHoveringList(true);
+                    setSelectedNum(entry.number);
+                  }}
+                >
+                  {entry.slug ? (
                     <Link
                       to="/work/$slug"
-                      params={{ slug: featured.slug }}
-                      className="mt-2 inline-flex items-center gap-1 text-sm text-foreground transition-colors hover:text-primary"
+                      params={{ slug: entry.slug }}
+                      viewTransition
+                      className="block focus-visible:outline-[var(--fg)]"
                     >
-                      View case study <span aria-hidden="true">→</span>
+                      {rowContent}
                     </Link>
-                  </div>
-                </div>
-              </Reveal>
-            </article>
-          )}
+                  ) : (
+                    <a
+                      href={entry.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="block focus-visible:outline-[var(--fg)]"
+                    >
+                      {rowContent}
+                    </a>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
 
-          {others.length > 0 && (
-            <div className={`transition-all duration-500 ${featured ? "mt-24 md:mt-36 lg:mt-44" : "mt-14 md:mt-20"}`}>
-              {featured && (
-                <Reveal className="hairline-t pt-4">
-                  <p className="meta">Also built — other projects</p>
-                </Reveal>
+          {/* Right: Interactive Editorial Preview Panel (Desktop) */}
+          <aside className="hidden lg:sticky lg:top-24 lg:col-span-4 lg:block">
+            <div className="border border-[var(--hairline-color)] bg-[var(--surface)] p-3">
+              {activeEntry.image ? (
+                <div className="group/img relative aspect-[16/10] w-full overflow-hidden bg-[var(--surface-deep)]">
+                  <img
+                    key={activeEntry.number}
+                    src={activeEntry.image}
+                    alt={activeEntry.imageAlt ?? activeEntry.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="swiss-img-in h-full w-full object-cover"
+                  />
+                  {activeEntry.slug && (
+                    <Link
+                      to="/work/$slug"
+                      params={{ slug: activeEntry.slug }}
+                      viewTransition
+                      aria-label={`Open ${activeEntry.title} case study`}
+                      className="absolute inset-0 flex items-end justify-end p-2.5"
+                    >
+                      <span className="border border-[var(--fg)] bg-[var(--bg)]/90 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--fg)] opacity-0 transition-opacity duration-200 group-hover/img:opacity-100">
+                        View Case Study ↗
+                      </span>
+                    </Link>
+                  )}
+                </div>
+              ) : (
+                <div className="flex aspect-[16/10] w-full flex-col justify-between border border-[var(--hairline-color)] bg-[var(--bg)] p-5">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--fg-muted)]">
+                    GitHub Archive
+                  </span>
+                  <p className="font-display text-lg font-semibold uppercase tracking-[-0.02em] text-[var(--fg)]">
+                    @zidan444
+                  </p>
+                </div>
               )}
-              <ul className="mt-8 grid gap-10 sm:grid-cols-2 sm:gap-6 md:gap-8 lg:gap-12">
-                {others.map((project, i) => (
-                  <li key={project.slug} className="work-item">
-                    <Reveal delay={i * 120}>
+
+              <div className="mt-3 border-t border-[var(--hairline-color)] pt-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--fg)]">
+                    {activeEntry.number} / {activeEntry.title}
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--fg-muted)]">
+                    {activeEntry.year}
+                  </span>
+                </div>
+
+                <p className="mt-2 text-xs leading-relaxed text-[var(--fg-muted)]">
+                  {activeEntry.summary}
+                </p>
+
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {activeEntry.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="border border-[var(--hairline-color)] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--fg-muted)]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--hairline-color)] pt-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {activeEntry.slug ? (
                       <Link
                         to="/work/$slug"
-                        params={{ slug: project.slug }}
-                        className="group block"
+                        params={{ slug: activeEntry.slug }}
+                        viewTransition
+                        className="inline-flex items-center gap-2 border border-[var(--fg)] bg-[var(--fg)] px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--bg)] transition-colors duration-200 hover:bg-transparent hover:text-[var(--fg)] focus-visible:outline-[var(--fg)]"
                       >
-                        <ProjectMedia
-                          src={project.image}
-                          alt={project.imageAlt}
-                          width={1200}
-                          height={900}
-                          className="aspect-[16/10] w-full"
-                          style={{ viewTransitionName: `project-image-${project.slug}` }}
-                        />
-                        <div className="mt-4 flex items-baseline justify-between gap-3">
-                          <h3 className="display-md min-w-0 truncate transition-colors group-hover:text-primary">
-                            {project.title}
-                          </h3>
-                          <span className="meta shrink-0">{project.index}</span>
-                        </div>
-                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                          {project.summary}
-                        </p>
-                        <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
-                          {project.stack.map((s) => (
-                            <li key={s} className="meta">
-                              {s}
-                            </li>
-                          ))}
-                        </ul>
+                        Open Case Study ↗
                       </Link>
-                    </Reveal>
-                  </li>
-                ))}
-              </ul>
+                    ) : (
+                      <a
+                        href={activeEntry.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 border border-[var(--fg)] bg-[var(--fg)] px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--bg)] transition-colors duration-200 hover:bg-transparent hover:text-[var(--fg)] focus-visible:outline-[var(--fg)]"
+                      >
+                        View on GitHub ↗
+                      </a>
+                    )}
+
+                    {activeEntry.githubUrl && (
+                      <a
+                        href={activeEntry.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 border border-[var(--hairline-color)] px-3 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--fg)] transition-colors hover:border-[var(--fg)] focus-visible:outline-[var(--fg)]"
+                      >
+                        GitHub ↗
+                      </a>
+                    )}
+
+                    {activeEntry.liveUrl && (
+                      <a
+                        href={activeEntry.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 border border-[var(--hairline-color)] px-3 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--fg)] transition-colors hover:border-[var(--fg)] focus-visible:outline-[var(--fg)]"
+                      >
+                        Live ↗
+                      </a>
+                    )}
+
+                    {activeEntry.nda && (
+                      <span className="border border-[var(--hairline-color)] px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--fg-muted)]">
+                        Production · NDA
+                      </span>
+                    )}
+                  </div>
+
+                  {(activeEntry.slug === "gscope" ||
+                    activeEntry.slug === "gscope-admin") && (
+                    <a
+                      href="#gscope"
+                      className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]"
+                    >
+                      Ecosystem ↓
+                    </a>
+                  )}
+                </div>
+              </div>
             </div>
-          )}
+          </aside>
         </div>
-      )}
-    </Section>
+      </div>
+    </ScrollStage>
   );
 }

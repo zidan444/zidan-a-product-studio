@@ -21,6 +21,9 @@ export type Project = {
   role: string[];
   surfaces?: { name: string; note: string }[];
   features: string[];
+  nda?: boolean;
+  githubUrl?: string;
+  liveUrl?: string;
 };
 
 export const projects: Project[] = [
@@ -57,6 +60,7 @@ export const projects: Project[] = [
       "Firebase integration inside production application flows",
       "Responsive interfaces tested across phone, tablet and desktop widths",
     ],
+    nda: true,
   },
   {
     slug: "gscope-admin",
@@ -81,6 +85,7 @@ export const projects: Project[] = [
       "Real-time operational metrics and charts",
       "Role-based access control for different healthcare providers",
     ],
+    nda: true,
   },
   {
     slug: "blog-platform",
@@ -106,6 +111,8 @@ export const projects: Project[] = [
       "MongoDB schema and query layer",
       "React client with routing and form handling",
     ],
+    githubUrl: "https://github.com/zidan444?tab=repositories",
+    liveUrl: "https://blog-app-jm59.onrender.com/",
   },
   {
     slug: "realtime-chat",
@@ -131,6 +138,8 @@ export const projects: Project[] = [
       "Token-based authentication across HTTP and socket layers",
       "Persisted message history",
     ],
+    githubUrl: "https://github.com/zidan444?tab=repositories",
+    liveUrl: "https://chatapp-2-tooj.onrender.com/chats",
   },
 ];
 
@@ -140,16 +149,17 @@ export const sections = [
   { id: "intro", index: "01", label: "Intro" },
   { id: "work", index: "02", label: "Work" },
   { id: "experience", index: "03", label: "Experience" },
-  { id: "stack", index: "04", label: "Stack" },
-  { id: "process", index: "05", label: "Process" },
-  { id: "contact", index: "06", label: "Contact" },
+  { id: "education", index: "04", label: "Education" },
+  { id: "stack", index: "05", label: "Stack" },
+  { id: "process", index: "06", label: "Process" },
+  { id: "contact", index: "07", label: "Contact" },
 ];
 
 export const experiences = [
   {
     company: "Dockcode Infotech",
-    role: ["MEAN Stack", "Developer", "Intern"],
-    date: "Mar 2026 – Jun 2026",
+    role: ["MEAN Stack", "Developer"],
+    date: "Mar 2026 – Present",
     description: "Production work on the GScope healthcare ecosystem — the mobile applications and the admin platform behind them.",
     responsibilities: [
       "Built Ionic/Angular mobile applications across the GScope healthcare platform",
@@ -187,3 +197,26 @@ export const contact = {
   github: "https://github.com/zidan444",
   resume: resumeAsset.url,
 };
+
+export const education = [
+  {
+    degree: "Bachelor of Business Administration",
+    major: "(Finance)",
+    university: "University of Calicut, Malappuram",
+    date: "2022 – 2024",
+    grade: "CGPA: 7.2 / 10",
+  }
+];
+
+export const certifications = [
+  {
+    title: "MEAN Stack Developer Internship Certificate",
+    issuer: "Dockcode Infotech",
+    year: "2026",
+  },
+  {
+    title: "NSDC Certified Advanced MERN Stack Developer",
+    issuer: "NSDC",
+    year: "2025",
+  },
+];

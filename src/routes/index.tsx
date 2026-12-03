@@ -1,17 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { IndexNav } from "@/components/portfolio/IndexNav";
+import { EditorialNav } from "@/components/portfolio/EditorialNav";
 import { Hero } from "@/components/portfolio/Hero";
-import { Intro } from "@/components/portfolio/Intro";
 import { Work } from "@/components/portfolio/Work";
+import { GScopeShowcase } from "@/components/portfolio/GScopeShowcase";
 import { Experience } from "@/components/portfolio/Experience";
 import { Stack } from "@/components/portfolio/Stack";
-import { Process } from "@/components/portfolio/Process";
+import { AboutSection } from "@/components/portfolio/AboutSection";
 import { Contact } from "@/components/portfolio/Contact";
-import { CallToAction } from "@/components/portfolio/CallToAction";
-import { Marquee } from "@/components/portfolio/Marquee";
-import { Footer } from "@/components/portfolio/Footer";
 
-const title = "Zidan Ahammed — Full-Stack Developer";
+const title = "Zidan Ahammed â��⬝ Full-Stack Developer";
 const description =
   "Full-stack developer building production web and mobile products with React, Angular, Ionic, Node and Laravel.";
 
@@ -33,27 +30,23 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <>
-      <div className="grain-overlay" aria-hidden="true" />
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)] transition-colors duration-300">
       <a
-        href="#intro"
-        className="meta sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+        href="#work"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-[var(--fg)] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-widest focus:text-[var(--bg)]"
       >
         Skip to content
       </a>
-      <IndexNav />
+      <EditorialNav />
       <Hero />
       <main>
-        <Intro />
         <Work />
+        <GScopeShowcase />
         <Experience />
         <Stack />
-        <Process />
+        <AboutSection />
         <Contact />
       </main>
-      <CallToAction />
-      <Marquee />
-      <Footer />
-    </>
+    </div>
   );
 }

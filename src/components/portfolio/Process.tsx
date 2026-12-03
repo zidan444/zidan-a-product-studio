@@ -27,7 +27,7 @@ const steps = [
 export function Process() {
   return (
     <Section id="process">
-      <SectionHeading index="05" label="How I Work" />
+      <SectionHeading index="06" label="How I Work" />
       <ol className="mt-12 grid gap-8 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-12 md:mt-20 lg:grid-cols-4 lg:gap-x-6">
         {steps.map((step, i) => (
           <li key={step.n}>
