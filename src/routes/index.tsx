@@ -8,7 +8,7 @@ import { Stack } from "@/components/portfolio/Stack";
 import { AboutSection } from "@/components/portfolio/AboutSection";
 import { Contact } from "@/components/portfolio/Contact";
 
-const title = "Zidan Ahammed â��⬝ Full-Stack Developer";
+const title = "Zidan Ahammed — Full-Stack Developer";
 const description =
   "Full-stack developer building production web and mobile products with React, Angular, Ionic, Node and Laravel.";
 
