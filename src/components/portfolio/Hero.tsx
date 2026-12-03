@@ -24,7 +24,6 @@ export function Hero() {
   const reelRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const scrollLabelRef = useRef<HTMLSpanElement>(null);
-  const reelCounterRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     if (lightMotion) {
@@ -80,13 +79,6 @@ export function Hero() {
       if (scrollLabelRef.current) {
         scrollLabelRef.current.textContent =
           phase2 >= 0.98 ? "Continue" : "Scroll";
-      }
-      if (reelCounterRef.current) {
-        const activeCard = Math.min(
-          projects.length,
-          Math.floor(phase2 * projects.length) + 1,
-        );
-        reelCounterRef.current.textContent = `${String(activeCard).padStart(2, "0")} / 0${projects.length}`;
       }
     };
 
@@ -186,38 +178,21 @@ export function Hero() {
             style={{ transitionDelay: delay(300) }}
           >
             <div className="shell mb-3 flex items-center justify-between gap-4 lg:pr-28">
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--fg-muted)]">
-                  Selected Work Reel
-                </span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--fg-muted)]">
+                Selected Work Reel
+              </span>
+              <a
+                href="#work"
+                className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--fg)] transition-opacity duration-200 hover:opacity-70 focus-visible:outline-[var(--fg)]"
+              >
+                <span ref={scrollLabelRef}>Scroll</span>
                 <span
-                  ref={reelCounterRef}
-                  className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--fg)]"
+                  aria-hidden="true"
+                  className="swiss-scroll-arrow inline-block"
                 >
-                  01 / 0{projects.length}
+                  ↓
                 </span>
-              </div>
-              <div className="flex items-center gap-5">
-                <button
-                  type="button"
-                  onClick={openResumeDrawer}
-                  className="cursor-pointer font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--fg-muted)] transition-colors duration-200 hover:text-[var(--fg)] focus-visible:outline-[var(--fg)]"
-                >
-                  Resume ↗
-                </button>
-                <a
-                  href="#work"
-                  className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--fg)] transition-opacity duration-200 hover:opacity-70 focus-visible:outline-[var(--fg)]"
-                >
-                  <span ref={scrollLabelRef}>Scroll</span>
-                  <span
-                    aria-hidden="true"
-                    className="swiss-scroll-arrow inline-block"
-                  >
-                    ↓
-                  </span>
-                </a>
-              </div>
+              </a>
             </div>
 
             {/* Horizontal Scrub Progress Hairline (Desktop) */}
