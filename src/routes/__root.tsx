@@ -29,7 +29,7 @@ function NotFoundComponent() {
             to="/"
             className="group inline-flex items-center gap-2 border border-border px-7 py-4 meta text-foreground transition-all duration-300 hover:border-primary/60 hover:text-primary"
           >
-            â⬠ Back to Home
+            ← Back to Home
           </Link>
         </div>
       </div>
@@ -80,7 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Zidan Ahammed â��⬝ Full-Stack Developer" },
+      { title: "Zidan Ahammed — Full-Stack Developer" },
       {
         name: "description",
         content:
