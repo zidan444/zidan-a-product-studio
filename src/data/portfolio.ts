@@ -1,7 +1,7 @@
 import gscopePrimary from "@/assets/resize platform.png";
 import gscopeSecondary from "@/assets/secondary resize.png";
 import projectBlog from "@/assets/blog app .png";
-import projectChat from "@/assets/chatapp.png";
+import projectChat from "@/assets/Screenshot 2026-12-06 164627.png";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 
 export type Project = {
