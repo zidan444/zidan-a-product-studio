@@ -6,6 +6,7 @@ import doctorCollage from "@/assets/doctor collage.jpeg";
 import hospitalCollage from "@/assets/hospital app collage.jpg";
 import labCollage from "@/assets/lab collage.jpeg";
 import pharmacyCollage from "@/assets/pharmacy collage.jpg";
+import adminShowcase from "@/assets/secondary resize.png";
 import userCollage from "@/assets/user collage.jpeg";
 import { getProject, projects } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
@@ -461,6 +462,7 @@ const GSCOPE_SURFACES = [
     name: "Admin Dashboard",
     platform: "Web Only",
     note: "Central web command dashboard overseeing all operational surfaces.",
+    image: adminShowcase,
   },
 ] as const;
 
