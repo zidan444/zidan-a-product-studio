@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import ambulanceCollage from "@/assets/ambulance collage.png";
+import deliveryCollage from "@/assets/delivaary collage.jpg";
 import doctorCollage from "@/assets/doctor collage.jpeg";
 import hospitalCollage from "@/assets/hospital app collage.jpg";
 import labCollage from "@/assets/lab collage.jpeg";
@@ -114,6 +115,9 @@ const GSCOPE_MODULES: EcosystemModule[] = [
     detail:
       "Partner mobile app coordinating medicine and healthcare delivery logistics.",
     targetSlug: "gscope",
+    image: deliveryCollage,
+    imageAlt:
+      "GScope Delivery Partner mobile application collage showing medicine and healthcare delivery logistics",
   },
   {
     id: "hospital",

@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import ambulanceCollage from "@/assets/ambulance collage.png";
+import deliveryCollage from "@/assets/delivaary collage.jpg";
 import doctorCollage from "@/assets/doctor collage.jpeg";
 import hospitalCollage from "@/assets/hospital app collage.jpg";
 import labCollage from "@/assets/lab collage.jpeg";
@@ -446,6 +447,7 @@ const GSCOPE_SURFACES = [
     name: "Delivery Partner",
     platform: "App",
     note: "Last-mile medicine and healthcare delivery logistics.",
+    image: deliveryCollage,
   },
   {
     id: "hospital",
