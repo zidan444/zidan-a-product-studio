@@ -1,7 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
+import ambulanceCollage from "@/assets/ambulance collage.png";
 import doctorCollage from "@/assets/doctor collage.jpeg";
+import hospitalCollage from "@/assets/hospital app collage.jpg";
 import labCollage from "@/assets/lab collage.jpeg";
+import pharmacyCollage from "@/assets/pharmacy collage.jpg";
 import userCollage from "@/assets/user collage.jpeg";
 import { getProject, projects } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
@@ -429,12 +432,14 @@ const GSCOPE_SURFACES = [
     name: "Pharmacy",
     platform: "App",
     note: "Prescription order fulfillment and inventory management.",
+    image: pharmacyCollage,
   },
   {
     id: "ambulance",
     name: "Ambulance",
     platform: "App",
     note: "Emergency dispatch and hospital intake coordination.",
+    image: ambulanceCollage,
   },
   {
     id: "delivery",
@@ -447,6 +452,7 @@ const GSCOPE_SURFACES = [
     name: "Hospital",
     platform: "Web + App",
     note: "Administrative and operational workflows across web and mobile.",
+    image: hospitalCollage,
   },
   {
     id: "admin",

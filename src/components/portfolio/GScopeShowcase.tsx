@@ -1,7 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
+import ambulanceCollage from "@/assets/ambulance collage.png";
 import doctorCollage from "@/assets/doctor collage.jpeg";
+import hospitalCollage from "@/assets/hospital app collage.jpg";
 import labCollage from "@/assets/lab collage.jpeg";
+import pharmacyCollage from "@/assets/pharmacy collage.jpg";
 import userCollage from "@/assets/user collage.jpeg";
 import { experiences, projects } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
@@ -81,6 +84,9 @@ const GSCOPE_MODULES: EcosystemModule[] = [
     detail:
       "Mobile application handling prescription orders, fulfillment status, and pharmacy inventory.",
     targetSlug: "gscope",
+    image: pharmacyCollage,
+    imageAlt:
+      "GScope Pharmacy mobile application collage showing prescription orders, fulfillment status, and pharmacy inventory",
   },
   {
     id: "ambulance",
@@ -93,6 +99,9 @@ const GSCOPE_MODULES: EcosystemModule[] = [
     detail:
       "Mobile dispatch and request interface connecting emergency transport with hospital intake.",
     targetSlug: "gscope",
+    image: ambulanceCollage,
+    imageAlt:
+      "GScope Ambulance mobile application collage showing emergency dispatch, request tracking, and hospital intake coordination",
   },
   {
     id: "delivery",
@@ -117,6 +126,9 @@ const GSCOPE_MODULES: EcosystemModule[] = [
     detail:
       "Available across both Web and Mobile App for administrative coordination, intake, and operational screens.",
     targetSlug: "gscope",
+    image: hospitalCollage,
+    imageAlt:
+      "GScope Hospital application collage showing administrative coordination, intake, and clinical operation screens",
   },
   {
     id: "admin",
